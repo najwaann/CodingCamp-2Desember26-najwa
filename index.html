@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Budget Visualizer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <h1>💰 Expense Budget Visualizer</h1>
+      <button id="themeToggle" aria-label="Toggle dark/light mode">🌙 Dark Mode</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Add Expense Form -->
+    <section class="card" id="formSection">
+      <h2>Add Expense</h2>
+      <form id="expenseForm" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="expenseName">Description</label>
+            <input type="text" id="expenseName" placeholder="e.g. Groceries" required />
+          </div>
+          <div class="form-group">
+            <label for="expenseAmount">Amount (Rp)</label>
+            <input type="number" id="expenseAmount" placeholder="e.g. 50000" min="1" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="expenseCategory">Category</label>
+            <select id="expenseCategory" required>
+              <option value="" disabled selected>Select category</option>
+              <option value="Food &amp; Drink">Food &amp; Drink</option>
+              <option value="Transport">Transport</option>
+              <option value="Shopping">Shopping</option>
+              <option value="Health">Health</option>
+              <option value="Entertainment">Entertainment</option>
+              <option value="Education">Education</option>
+              <option value="Bills &amp; Utilities">Bills &amp; Utilities</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="expenseDate">Date</label>
+            <input type="date" id="expenseDate" required />
+          </div>
+        </div>
+        <button type="submit" class="btn-primary">➕ Add Expense</button>
+        <p class="form-error" id="formError"></p>
+      </form>
+    </section>
+
+    <!-- Summary Cards -->
+    <section class="summary-grid">
+      <div class="card summary-card">
+        <span class="summary-label">Total Expenses</span>
+        <span class="summary-value" id="totalExpenses">Rp 0</span>
+      </div>
+      <div class="card summary-card">
+        <span class="summary-label">Transactions</span>
+        <span class="summary-value" id="totalCount">0</span>
+      </div>
+      <div class="card summary-card">
+        <span class="summary-label">Top Category</span>
+        <span class="summary-value" id="topCategory">—</span>
+      </div>
+    </section>
+
+    <!-- Monthly Summary -->
+    <section class="card" id="monthlySection">
+      <div class="section-header">
+        <h2>📅 Monthly Summary</h2>
+        <div class="controls">
+          <label for="monthFilter" class="sr-only">Filter by month</label>
+          <input type="month" id="monthFilter" />
+        </div>
+      </div>
+      <div id="monthlySummary" class="monthly-summary">
+        <p class="empty-msg">No data for selected month.</p>
+      </div>
+    </section>
+
+    <!-- Chart + Transactions -->
+    <div class="two-col">
+      <!-- Pie Chart -->
+      <section class="card" id="chartSection">
+        <h2>📊 Spending by Category</h2>
+        <div class="chart-wrapper">
+          <canvas id="pieChart" width="260" height="260" aria-label="Spending pie chart" role="img"></canvas>
+        </div>
+        <ul id="chartLegend" class="chart-legend"></ul>
+      </section>
+
+      <!-- Transaction List -->
+      <section class="card" id="listSection">
+        <div class="section-header">
+          <h2>🧾 Transactions</h2>
+          <div class="controls">
+            <label for="sortSelect" class="sr-only">Sort transactions</label>
+            <select id="sortSelect">
+              <option value="date-desc">Newest first</option>
+              <option value="date-asc">Oldest first</option>
+              <option value="amount-desc">Amount: high → low</option>
+              <option value="amount-asc">Amount: low → high</option>
+              <option value="category-asc">Category: A → Z</option>
+            </select>
+          </div>
+        </div>
+        <ul id="transactionList" class="transaction-list"></ul>
+        <p class="empty-msg" id="emptyMsg">No expenses yet. Add one above!</p>
+        <button class="btn-danger" id="clearAll">🗑 Clear All</button>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>Data is saved locally in your browser. No server involved.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
